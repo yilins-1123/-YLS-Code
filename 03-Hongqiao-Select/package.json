@@ -1,0 +1,15 @@
+{
+  "name": "hongqiao-site-selection-agent",
+  "version": "1.0.0",
+  "description": "虹桥商务区企业选址决策智能体",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "express": "^4.18.0",
+    "jimp": "^1.6.1",
+    "shapefile": "^0.6.6"
+  }
+}
