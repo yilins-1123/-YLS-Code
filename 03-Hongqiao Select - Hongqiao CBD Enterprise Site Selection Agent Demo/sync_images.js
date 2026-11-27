@@ -1,3 +1,4 @@
+const imageFolderNames = require('./image-folder-names.json');
 /**
  * 图片自动同步脚本
  * 扫描"实景图"和"项目图"文件夹，自动重新生成 project_images.js 和 reference_images.js
@@ -9,18 +10,18 @@ const path = require('path');
 
 // 基础路径
 const BASE_DIR = path.resolve(__dirname);
-const IMG_BASE = path.join(BASE_DIR, '虹桥核心区_图片');
-const SHIYI_DIR = path.join(IMG_BASE, '实景图');   // 实景环境图片 → project_images.js
-const HUXING_DIR = path.join(IMG_BASE, '项目图');   // 参考户型图片 → reference_images.js
-const BUILDING_JS = path.join(BASE_DIR, '虹桥核心区_建筑', 'buildings.data.js');
-const OUTPUT_DIR = path.join(BASE_DIR, '虹桥核心区_建筑');
+const IMG_BASE = path.join(BASE_DIR, 'Hongqiao CBD Project Image Library');
+const SHIYI_DIR = path.join(IMG_BASE, 'Site Photos');   // 实景环境图片 → project_images.js
+const HUXING_DIR = path.join(IMG_BASE, 'Project Images');   // 参考户型图片 → reference_images.js
+const BUILDING_JS = path.join(BASE_DIR, 'Hongqiao CBD Building Database', 'buildings.data.js');
+const OUTPUT_DIR = path.join(BASE_DIR, 'Hongqiao CBD Building Database');
 
 // 支持的图片扩展名
 const IMG_EXTS = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp'];
 
 // 相对路径前缀
-const SHIYI_PREFIX = '虹桥核心区_图片/实景图/';
-const HUXING_PREFIX = '虹桥核心区_图片/项目图/';
+const SHIYI_PREFIX = 'Hongqiao CBD Project Image Library/Site Photos/';
+const HUXING_PREFIX = 'Hongqiao CBD Project Image Library/Project Images/';
 
 /**
  * 读取 buildings.data.js 中所有项目名
@@ -69,7 +70,7 @@ function scanAllProjects(imgRootDir, pathPrefix) {
     const fullDir = path.join(imgRootDir, subdir);
     const images = scanImages(fullDir);
     if (images.length > 0) {
-      result[subdir] = images.map(f => pathPrefix + subdir + '/' + f);
+      result[imageFolderNames[subdir] || subdir] = images.map(f => pathPrefix + subdir + '/' + f);
     }
   }
   return result;

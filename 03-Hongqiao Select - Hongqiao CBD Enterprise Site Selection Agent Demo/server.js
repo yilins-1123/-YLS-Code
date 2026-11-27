@@ -1,3 +1,4 @@
+const imageFolderNames = require('./image-folder-names.json');
 /**
  * 虹桥商务区企业选址决策智能体 - 后端服务器
  * 集成DeepSeek API + Function Calling
@@ -39,7 +40,7 @@ const BASE_DIR = __dirname;
 // 加载建筑数据
 function loadBuildingsData() {
   const content = fs.readFileSync(
-    path.join(BASE_DIR, '虹桥核心区_建筑数据库', 'buildings.data.js'), 'utf8'
+    path.join(BASE_DIR, 'Hongqiao CBD Building Database', 'buildings.data.js'), 'utf8'
   );
   // 提取 var BUILDINGS_DATA = {...}; 中的JSON部分
   const start = content.indexOf('{');
@@ -50,7 +51,7 @@ function loadBuildingsData() {
 // 加载企业数据
 function loadEnterpriseData() {
   const content = fs.readFileSync(
-    path.join(BASE_DIR, '虹桥核心区_企业数据库', 'enterprise_data.js'), 'utf8'
+    path.join(BASE_DIR, 'Hongqiao CBD Enterprise Database', 'enterprise_data.js'), 'utf8'
   );
   const start = content.indexOf('{');
   const end = content.lastIndexOf('}');
@@ -60,7 +61,7 @@ function loadEnterpriseData() {
 // 加载轨道交通站点数据
 function loadStationsData() {
   const content = fs.readFileSync(
-    path.join(BASE_DIR, '虹桥核心区_交通数据库', 'stations_data.js'), 'utf8'
+    path.join(BASE_DIR, 'Hongqiao CBD Transport Database', 'stations_data.js'), 'utf8'
   );
   const start = content.indexOf('[');
   const end = content.lastIndexOf(']');
@@ -70,7 +71,7 @@ function loadStationsData() {
 // 加载咖啡店数据
 function loadCafeData() {
   const content = fs.readFileSync(
-    path.join(BASE_DIR, '虹桥核心区_配套数据库', 'cafe_data.js'), 'utf8'
+    path.join(BASE_DIR, 'Hongqiao CBD POI Database', 'cafe_data.js'), 'utf8'
   );
   const start = content.indexOf('[');
   const end = content.lastIndexOf(']');
@@ -80,7 +81,7 @@ function loadCafeData() {
 // 加载酒店数据
 function loadHotelData() {
   const content = fs.readFileSync(
-    path.join(BASE_DIR, '虹桥核心区_配套数据库', 'hotel_data.js'), 'utf8'
+    path.join(BASE_DIR, 'Hongqiao CBD POI Database', 'hotel_data.js'), 'utf8'
   );
   const start = content.indexOf('[');
   const end = content.lastIndexOf(']');
@@ -90,7 +91,7 @@ function loadHotelData() {
 // 加载载体品质评分数据
 function loadQualityData() {
   const content = fs.readFileSync(
-    path.join(BASE_DIR, '虹桥核心区_房型数据库', 'quality_data.js'), 'utf8'
+    path.join(BASE_DIR, 'Hongqiao CBD Unit Layout Database', 'quality_data.js'), 'utf8'
   );
   const start = content.indexOf('{');
   const end = content.lastIndexOf('}');
@@ -100,7 +101,7 @@ function loadQualityData() {
 // 加载商场数据
 function loadMallData() {
   const content = fs.readFileSync(
-    path.join(BASE_DIR, '虹桥核心区_配套数据库', 'mall_data.js'), 'utf8'
+    path.join(BASE_DIR, 'Hongqiao CBD POI Database', 'mall_data.js'), 'utf8'
   );
   const start = content.indexOf('{');
   const end = content.lastIndexOf('}');
@@ -759,15 +760,15 @@ function searchImg(args) {
   const results = [];
 
   // 项目图片库路径
-  const projectImgBase = path.join(BASE_DIR, '虹桥核心区_项目图片库');
+  const projectImgBase = path.join(BASE_DIR, 'Hongqiao CBD Project Image Library');
   // 酒店图片库路径
-  const hotelImgBase = path.join(BASE_DIR, '虹桥核心区_配套数据库', 'hotel_img');
+  const hotelImgBase = path.join(BASE_DIR, 'Hongqiao CBD POI Database', 'hotel_img');
   // 商场图片库路径
-  const mallImgBase = path.join(BASE_DIR, '虹桥核心区_配套数据库', 'mall_img');
+  const mallImgBase = path.join(BASE_DIR, 'Hongqiao CBD POI Database', 'mall_img');
 
-  // 搜索项目图片（实景图 + 项目图/房型图）
+  // 搜索项目图片（实景图 + Project Images/房型图）
   if (imgType === 'project' || imgType === 'all') {
-    const subDirs = ['实景图', '项目图'];
+    const subDirs = ['Site Photos', 'Project Images'];
     subDirs.forEach(subDir => {
       const dirPath = path.join(projectImgBase, subDir);
       if (!fs.existsSync(dirPath)) return;
@@ -777,7 +778,7 @@ function searchImg(args) {
       );
 
       if (name) {
-        folders = folders.filter(f => f.includes(name));
+        folders = folders.filter(f => f.toLowerCase().includes(name.toLowerCase()) || (imageFolderNames[f] || f).includes(name));
       }
 
       folders.forEach(folder => {
@@ -787,10 +788,10 @@ function searchImg(args) {
         );
         files.forEach(file => {
           results.push({
-            类型: subDir === '实景图' ? '项目实景图' : '项目房型图',
-            所属: folder,
+            类型: subDir === 'Site Photos' ? '项目实景图' : '项目房型图',
+            所属: imageFolderNames[folder] || folder,
             文件名: file,
-            路径: `虹桥核心区_项目图片库/${subDir}/${folder}/${file}`
+            路径: `Hongqiao CBD Project Image Library/${subDir}/${folder}/${file}`
           });
         });
       });
@@ -805,7 +806,7 @@ function searchImg(args) {
       );
 
       if (name) {
-        folders = folders.filter(f => f.includes(name));
+        folders = folders.filter(f => f.toLowerCase().includes(name.toLowerCase()) || (imageFolderNames[f] || f).includes(name));
       }
 
       folders.forEach(folder => {
@@ -816,9 +817,9 @@ function searchImg(args) {
         files.forEach(file => {
           results.push({
             类型: '酒店图片',
-            所属: folder,
+            所属: imageFolderNames[folder] || folder,
             文件名: file,
-            路径: `虹桥核心区_配套数据库/hotel_img/${folder}/${file}`
+            路径: `Hongqiao CBD POI Database/hotel_img/${folder}/${file}`
           });
         });
       });
@@ -833,7 +834,7 @@ function searchImg(args) {
       );
 
       if (name) {
-        folders = folders.filter(f => f.includes(name));
+        folders = folders.filter(f => f.toLowerCase().includes(name.toLowerCase()) || (imageFolderNames[f] || f).includes(name));
       }
 
       folders.forEach(folder => {
@@ -844,9 +845,9 @@ function searchImg(args) {
         files.forEach(file => {
           results.push({
             类型: '商场图片',
-            所属: folder,
+            所属: imageFolderNames[folder] || folder,
             文件名: file,
-            路径: `虹桥核心区_配套数据库/mall_img/${folder}/${file}`
+            路径: `Hongqiao CBD POI Database/mall_img/${folder}/${file}`
           });
         });
       });
@@ -1017,7 +1018,7 @@ const SYSTEM_PROMPT = `你是"虹桥商务区企业选址决策顾问"，专门�
 图片使用说明：
 - 当用户想看某个项目、酒店或商场的图片时，调用search_img工具搜索
 - 在回答中使用![描述](路径)格式嵌入图片，路径使用工具返回的"路径"字段值
-- 例如：![万科中心实景](虹桥核心区_项目图片库/实景图/万科中心/1 (1).jpg)
+- 例如：![万科中心实景](Hongqiao CBD Project Image Library/Site Photos/Vanke Center/1 (1).jpg)
 - 每次最多展示3-5张图片，避免过多
 
 工具调用策略（重要！）：

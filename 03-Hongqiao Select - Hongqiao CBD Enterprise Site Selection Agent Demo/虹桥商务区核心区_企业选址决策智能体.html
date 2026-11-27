@@ -1495,30 +1495,30 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: "PingFang
         <div class="data-source-row">
           <div class="data-source-item">
             <span class="ds-label">大模型已接入：</span>
-            <img class="ds-logo" src="数据来源icon/DeepSeek-R4.png" alt="DeepSeek">
+            <img class="ds-logo" src="icon_img/DeepSeek-R4.png" alt="DeepSeek">
           </div>
           <div class="data-source-item">
             <span class="ds-label">楼宇数据来源：</span>
-            <img class="ds-logo" src="数据来源icon/上海虹桥国际中央商务区管理委员会.png" alt="虹桥管委会">
+            <img class="ds-logo" src="icon_img/上海虹桥国际中央商务区管理委员会.png" alt="虹桥管委会">
           </div>
           <div class="data-source-item">
             <span class="ds-label">房型数据来源：</span>
-            <img class="ds-logo" src="数据来源icon/上海链家网.png" alt="链家">
+            <img class="ds-logo" src="icon_img/上海链家网.png" alt="链家">
           </div>
         </div>
         <div class="data-source-row">
           <div class="data-source-item">
             <span class="ds-label">交通数据来源：</span>
-            <img class="ds-logo" src="数据来源icon/高德地图.jpg" alt="高德">
+            <img class="ds-logo" src="icon_img/高德地图.jpg" alt="高德">
           </div>
           <div class="data-source-item">
             <span class="ds-label">企业数据来源：</span>
-            <img class="ds-logo" src="数据来源icon/天眼查.png" alt="天眼查">
+            <img class="ds-logo" src="icon_img/天眼查.png" alt="天眼查">
           </div>
           <div class="data-source-item">
             <span class="ds-label">配套数据来源：</span>
-            <img class="ds-logo" src="数据来源icon/高德地图.jpg" alt="高德">
-            <img class="ds-logo" src="数据来源icon/携程.jpg" alt="携程">
+            <img class="ds-logo" src="icon_img/高德地图.jpg" alt="高德">
+            <img class="ds-logo" src="icon_img/携程.jpg" alt="携程">
           </div>
         </div>
       </div>
@@ -1606,9 +1606,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: "PingFang
         <div class="legend-item"><div class="legend-block lightblue"></div>办公楼宇</div>
         <div class="legend-item"><div class="legend-block brightblue"></div>选中/悬停</div>
         <div id="legend-transport" style="display:block; margin-top:6px; border-top:1px solid #e2e8f0; padding-top:5px;">
-          <div class="legend-item"><img src="虹桥核心区_交通数据库/logo/上海地铁logo.png" style="width:14px;height:14px;object-fit:contain;"> 地铁站</div>
-          <div class="legend-item"><img src="虹桥核心区_交通数据库/logo/上海市域铁logo.png" style="width:14px;height:14px;object-fit:contain;"> 市域铁路</div>
-          <div class="legend-item"><img src="虹桥核心区_交通数据库/logo/火车站logo.png" style="width:14px;height:14px;object-fit:contain;"> 火车站</div>
+          <div class="legend-item"><img src="Hongqiao CBD Transport Database/logo/上海地铁logo.png" style="width:14px;height:14px;object-fit:contain;"> 地铁站</div>
+          <div class="legend-item"><img src="Hongqiao CBD Transport Database/logo/上海市域铁logo.png" style="width:14px;height:14px;object-fit:contain;"> 市域铁路</div>
+          <div class="legend-item"><img src="Hongqiao CBD Transport Database/logo/火车站logo.png" style="width:14px;height:14px;object-fit:contain;"> 火车站</div>
         </div>
         <div id="legend-enterprise" style="display:none; margin-top:6px; border-top:1px solid #e2e8f0; padding-top:5px;">
           <div class="legend-item"><div style="width:14px;height:14px;border-radius:3px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.2);border:1px solid #e2e8f0;"></div>入驻企业</div>
@@ -1719,17 +1719,17 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: "PingFang
 </div>
 
 <!-- 加载建筑数据（buildings.data.js 必须同步加载，内联脚本依赖 BUILDINGS_DATA） -->
-<script src="虹桥核心区_建筑数据库/buildings.data.js"></script>
+<script src="Hongqiao CBD Building Database/buildings.data.js"></script>
 <!-- 非关键数据脚本使用 defer，不阻塞 MapLibre 加载 -->
-<script defer src="虹桥核心区_建筑数据库/project_images.js"></script>
-<script defer src="虹桥核心区_建筑数据库/reference_images.js"></script>
-<script defer src="虹桥核心区_企业数据库/enterprise_data.js"></script>
-<script defer src="虹桥核心区_配套数据库/cafe_data.js"></script>
-<script defer src="虹桥核心区_配套数据库/hotel_data.js"></script>
-<script defer src="虹桥核心区_配套数据库/hotel_images.js"></script>
-<script defer src="虹桥核心区_配套数据库/mall_data.js"></script>
-<script defer src="虹桥核心区_配套数据库/mall_images.js"></script>
-<script defer src="虹桥核心区_房型数据库/rent_data.js"></script>
+<script defer src="Hongqiao CBD Building Database/project_images.js"></script>
+<script defer src="Hongqiao CBD Building Database/reference_images.js"></script>
+<script defer src="Hongqiao CBD Enterprise Database/enterprise_data.js"></script>
+<script defer src="Hongqiao CBD POI Database/cafe_data.js"></script>
+<script defer src="Hongqiao CBD POI Database/hotel_data.js"></script>
+<script defer src="Hongqiao CBD POI Database/hotel_images.js"></script>
+<script defer src="Hongqiao CBD POI Database/mall_data.js"></script>
+<script defer src="Hongqiao CBD POI Database/mall_images.js"></script>
+<script defer src="Hongqiao CBD Unit Layout Database/rent_data.js"></script>
 <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
 <script>
 (function() {
@@ -1748,9 +1748,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; font-family: "PingFang
   ];
 
   var stationLogos = {
-    metro: '虹桥核心区_交通数据库/logo/上海地铁logo.png',
-    regional: '虹桥核心区_交通数据库/logo/上海市域铁logo.png',
-    railway: '虹桥核心区_交通数据库/logo/火车站logo.png'
+    metro: 'Hongqiao CBD Transport Database/logo/上海地铁logo.png',
+    regional: 'Hongqiao CBD Transport Database/logo/上海市域铁logo.png',
+    railway: 'Hongqiao CBD Transport Database/logo/火车站logo.png'
   };
 
   var map = new maplibregl.Map({

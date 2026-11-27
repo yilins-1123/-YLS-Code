@@ -8,4 +8,4 @@ Hongqiao Select is a bilingual decision-support prototype for enterprises compar
 
 ## Run locally
 
-Run `npm ci` and `npm start`, then open http://localhost:3000. Set the `DEEPSEEK_API_KEY` environment variable for the model integration.
+Run `npm ci` and `npm start`, then open [http://localhost:3000](http://localhost:3000). Set the `DEEPSEEK_API_KEY` environment variable for the model integration.
