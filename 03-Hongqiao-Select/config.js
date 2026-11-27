@@ -7,7 +7,7 @@
 
   var config = {
     // 公网访问地址（注意：末尾不要带斜杠）
-    PUBLIC_BASE_URL: "",
+    PUBLIC_BASE_URL: 'http://39.96.77.36:3000',
 
     // 默认语言与语言路径
     DEFAULT_LANG: 'en',

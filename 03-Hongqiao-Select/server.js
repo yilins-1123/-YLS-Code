@@ -20,7 +20,7 @@ const EN_PATH = config.LANG_PATHS.en;
 
 // ============ DeepSeek API 配置 ============
 // 请在下方填入你的 DeepSeek API Key
-const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY || '';
+const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 const DEEPSEEK_BASE_URL = 'https://api.deepseek.com/v1/chat/completions';
 const DEEPSEEK_MODEL = 'deepseek-v4-flash'; // V4-Flash 非思考模式
 

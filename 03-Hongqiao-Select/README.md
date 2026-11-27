@@ -1,11 +1,5 @@
-# 03-Hongqiao Select: Hongqiao CBD Enterprise Site Selection Agent Demo
+# 03_Hongqiao Select: Hongqiao CBD Enterprise Site Selection Agent Demo
 
-A bilingual source showcase for the Hongqiao CBD enterprise site-selection prototype, with a map interface and an Express backend for site assessment and model integration.
+A bilingual enterprise site-selection demo for Hongqiao CBD with an interactive map, spatial datasets and an Express backend.
 
-## Demo scope
-
-This snapshot illustrates the application structure and interface. The original spatial and enterprise datasets, reference documents, imagery, and external search integration are omitted. Full map layers, site recommendations, and data-dependent views require authorised datasets and supporting assets.
-
-## Local inspection
-
-Install dependencies with `npm ci` and start the server with `npm start`. The default port is 3000. Set `DEEPSEEK_API_KEY` in your environment to configure the model integration. Never commit credentials.
+Run `npm ci` and `npm start`, then open http://localhost:3000. Set the `DEEPSEEK_API_KEY` environment variable for the model integration.
